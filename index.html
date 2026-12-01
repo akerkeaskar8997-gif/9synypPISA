@@ -389,7 +389,8 @@ body.student{display:block;background:var(--bg)}
 .field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(51,88,212,.15)}
 .field textarea.err{border-color:var(--accent)}
 @media(max-width:1280px){.lcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.lcols,.bqr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.lcols,.bqr{grid-template-columns:minmax(0,1fr)!important}.steps{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:1280px){.steps[style*=grid]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
@@ -475,9 +476,9 @@ ${doc(I.text)}
 <div class="row2">${ansBtn('al'+i)}</div><div class="ans" id="al${i}"><ol>${l.ans.map(a=>`<li>${a}</li>`).join('')}</ol></div></div>`).join('')}</div><div class="card live" id="live-i"></div></section>`;
 /* 5 */
 H+=`<section class="pg" id="p-bilet"><div class="kick">Рефлексия · Бағалау</div><h1>Шығу билеті</h1>
-<div class="card bqr"><div><h3>Телефонмен сканерлеп, билетті толтыр</h3><ol class="steps"><li><b>Бүгін мен үйрендім…</b> – басты білімді бір сөйлеммен жаз.</li><li><b>Маған әлі түсініксіз…</b> – сұрағыңды жаз.</li><li><b>Жинаған балым</b> – бағалау парағындағы балыңа сәйкес жұлдызды таңда (10 балдан).</li><li>«Жіберу» бас – билетің тақтаға шығады.</li></ol>
-<div class="row2"><button class="btn ghost" onclick="openTicket()">🎟 Қағаз билетті көрсету</button></div></div>
-<div class="qrbox">${D.qr.b}<span class="qrlink">${D.base}?t=b</span></div></div>
+<div class="card"><div class="bqr" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)"><div class="ticket"><img src="${D.ticket}" alt="Шығу билеті" onclick="openTicket()"></div>
+<div class="qrbox">${D.qr.b}<b style="font-size:17px">Телефонмен сканерле</b><span class="qrlink">${D.base}?t=b</span></div></div>
+<ol class="steps" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px"><li><b>Бүгін мен үйрендім…</b> – басты білімді бір сөйлеммен жаз.</li><li><b>Маған әлі түсініксіз…</b> – сұрағыңды жаз.</li><li><b>Жинаған балым</b> – балыңа сәйкес жұлдызды таңда (10 балдан).</li><li>«Жіберу» бас – билетің тақтаға шығады.</li></ol></div>
 <div class="card live" id="live-b"></div></section>`;
 /* 6 */
 H+=`<section class="pg" id="p-uy"><div class="kick">Үй тапсырмасы</div><div class="card big">Оқулықтағы келесі тақырыпты оқу.</div></section>`;
